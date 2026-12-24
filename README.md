@@ -5,7 +5,7 @@ Ketchup is one connected classroom: recorded lessons with AI summaries, notes an
 
 | File | What it is |
 |---|---|
-| `index.html` | The original clickable prototype (fictional data), served on GitHub Pages: https://dhwanan722.github.io/edumeld-ai-prototype/ |
+| `index.html` | The original clickable prototype (fictional data), served on GitHub Pages: https://dhwanan722.github.io/Ketchup-/ |
 | `app.py` + `edumeld/` | The **real pilot app** (Streamlit), *Gold Edition*: students, teachers, parents and the school office |
 
 ## Pilot scope
@@ -62,12 +62,12 @@ Without secrets it falls back to `./local_store/` so it runs locally.
 private (Streamlit Cloud supports private repos) if real student material goes in.
 
 ## Deploy on Streamlit Community Cloud (free)
-1. Open https://share.streamlit.io/deploy?repository=DHWANAN722/edumeld-ai-prototype&branch=main&mainModule=app.py
+1. Open https://share.streamlit.io/deploy?repository=DHWANAN722/Ketchup-&branch=main&mainModule=app.py
    and sign in with GitHub (DHWANAN722).
 2. Under **Advanced settings → Secrets**, paste:
    ```toml
    GITHUB_TOKEN = "<a GitHub token with write access to this repo's contents>"
-   DATA_REPO = "DHWANAN722/edumeld-ai-prototype"
+   DATA_REPO = "DHWANAN722/Ketchup-"
    DATA_BRANCH = "data"
    # Optional, off by default:
    # GEMINI_API_KEY = "..."
