@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EduMeld AI pilot: admin tool that creates sections, class codes and rosters.
+"""Ketchup pilot: admin tool that creates sections, class codes and rosters.
 
 Codes look like  G12A-STU-7K3QXM  (section prefix + role + random suffix).
 Roles: STU student, TCH teacher, PAR parent (per section), ADM school admin (prefix ADMN).
@@ -78,7 +78,7 @@ def save(cfg, plain):
     with open(CONFIG, "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=2, ensure_ascii=False)
     with open(PLAIN, "w", encoding="utf-8") as f:
-        f.write("# EduMeld pilot class codes. KEEP PRIVATE. Hand each section its codes in person.\n")
+        f.write("# Ketchup pilot class codes. KEEP PRIVATE. Hand each section its codes in person.\n")
         for k in sorted(plain):
             f.write(f"{k} = {plain[k]}\n")
     os.chmod(PLAIN, 0o600)
@@ -120,7 +120,7 @@ def main():
     ap.add_argument("--name"); ap.add_argument("--students"); ap.add_argument("--teachers")
     a = ap.parse_args()
     if a.init:
-        cfg = {"school": "Udgam School for Children", "pilot": "EduMeld AI Pilot 2026-27",
+        cfg = {"school": "Udgam School for Children", "pilot": "Ketchup Pilot 2026-27",
                "salt": secrets.token_hex(16), "iterations": ITER, "sections": {}}
         plain = {}
         for k, (sid, s) in enumerate(SEED.items()):

@@ -1,4 +1,4 @@
-# EduMeld base theme. Each user picks a colour scheme under Profile > Colours (edumeld/palettes.py).
+# Ketchup base theme. Each user picks a colour scheme under Profile > Colours (edumeld/palettes.py).
 [theme]
 base = "light"
 primaryColor = "#1652D6"

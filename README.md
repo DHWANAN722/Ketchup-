@@ -1,6 +1,6 @@
-# EduMeld AI: pilot web app
+# Ketchup: pilot web app
 
-EduMeld AI is one connected classroom: recorded lessons with AI summaries, notes and worksheets, and a
+Ketchup is one connected classroom: recorded lessons with AI summaries, notes and worksheets, and a
 "What did I miss?" catch-up view. This repo holds two things:
 
 | File | What it is |
@@ -25,7 +25,7 @@ EduMeld AI is one connected classroom: recorded lessons with AI summaries, notes
   (display name, avatar, colours, notification choices), a notification bell and **Ctrl+K global search**.
 * **Parents** see their child's dashboard, timetable, homework status (read-only), catch-up pack and sessions.
 * **Admin** sees a school overview, sections and code status, and the upload consent log.
-* **Ask EduMeld AI**: a scripted assistant (intent and keyword matching) over the class's real stored data, plus
+* **Ask Ketchup AI**: a scripted assistant (intent and keyword matching) over the class's real stored data, plus
   timetable and homework questions. An optional Gemini hook (`gemini_hook` in `edumeld/assistant.py`) is **off by default**.
 * **Demo data** (`data/seed.json`, `data/demo.json`, fictional and labelled in the app): sample lessons and notes,
   the timetable, attendance for the catch-up alert, some assignments and announcements.

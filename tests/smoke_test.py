@@ -1,4 +1,4 @@
-"""Headless-browser smoke test for the EduMeld AI Gold Edition pilot.
+"""Headless-browser smoke test for the Ketchup Gold Edition pilot.
 
 Run the app first (no secrets → LocalStore, so nothing touches the live data branch):
     streamlit run app.py --server.port 8611
@@ -42,7 +42,7 @@ def enter_code(page, code):
 def pick_name(page, name_substr):
     page.locator("[data-testid='stSelectbox']").first.click()
     page.get_by_role("option").filter(has_text=name_substr).first.click()
-    page.get_by_role("button", name="Enter EduMeld").click()
+    page.get_by_role("button", name="Enter Ketchup").click()
     wait_idle(page)
 
 
@@ -151,7 +151,7 @@ with sync_playwright() as p:
     page.evaluate("() => document.activeElement && document.activeElement.blur()")
     page.keyboard.press("Control+k"); page.wait_for_timeout(300)
     focused = page.evaluate("() => document.activeElement && document.activeElement.getAttribute('aria-label')")
-    assert focused == "Search EduMeld", focused
+    assert focused == "Search Ketchup", focused
     page.keyboard.type("chain rule"); page.keyboard.press("Enter"); wait_idle(page)
     expect(page.get_by_text("Search: “chain rule”")).to_be_visible()
     expect(page.get_by_text(re.compile(r"[1-9]\d* result"))).to_be_visible(); ok("Ctrl+K global search")
@@ -201,11 +201,11 @@ with sync_playwright() as p:
     expect(page.get_by_text("From the lesson:")).to_be_visible(); ok("session player + AI summary + ask-this-lesson")
 
     # assistant (form)
-    nav(page, "Ask EduMeld AI")
-    page.get_by_placeholder("Ask EduMeld AI…").fill("what is critical damping?")
+    nav(page, "Ask Ketchup AI")
+    page.get_by_placeholder("Ask Ketchup AI…").fill("what is critical damping?")
     page.get_by_role("button", name="Send").click(); wait_idle(page)
     expect(page.get_by_text("Critical damping returns the system").first).to_be_visible()
-    page.get_by_placeholder("Ask EduMeld AI…").fill("What homework is due?")
+    page.get_by_placeholder("Ask Ketchup AI…").fill("What homework is due?")
     page.get_by_role("button", name="Send").click(); wait_idle(page)
     expect(page.get_by_text("open assignment(s)").first).to_be_visible()
     expect(page.get_by_text("Critical damping returns the system").first).to_be_visible()  # history kept
@@ -252,7 +252,7 @@ with sync_playwright() as p:
     m.goto(URL); m.wait_for_selector("text=Sign in with your class code", timeout=60000); wait_idle(m)
     enter_code(m, STU)
     m.locator("[data-testid='stSelectbox']").first.click(); m.keyboard.press("ArrowDown"); m.keyboard.press("Enter")
-    m.get_by_role("button", name="Enter EduMeld").click(); wait_idle(m)
+    m.get_by_role("button", name="Enter Ketchup").click(); wait_idle(m)
     expect(m.get_by_text(re.compile(r"Hi \w+"))).to_be_visible()
     w = main_width(m); sw = m.evaluate("() => document.documentElement.scrollWidth")
     assert w >= 380 and sw <= 391, (w, sw)

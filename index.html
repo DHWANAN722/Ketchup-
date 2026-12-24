@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#5B4BDB">
-<title>EduMeld AI · One connected school platform (Prototype)</title>
-<meta name="description" content="EduMeld AI clickable pitch prototype: unified school platform with recorded classroom lessons, AI summaries, Smart Absence Recovery and an AI navigation assistant. Fictional sample data.">
+<title>Ketchup · One connected school platform (Prototype)</title>
+<meta name="description" content="Ketchup clickable pitch prototype: unified school platform with recorded classroom lessons, AI summaries, Smart Absence Recovery and an AI navigation assistant. Fictional sample data.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='1' stop-color='%2322B8CF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M9 22c0-6 3-10 7-10s7 4 7 10' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -382,7 +382,7 @@ label.f{display:block;font-weight:600;font-size:12.5px;margin:0 0 6px;color:var(
 <div class="overlay" id="modalOv"></div>
 <div class="toast" id="toast"></div>
 <script>
-/* EduMeld AI prototype: ALL data below is fictional sample data. No real people. */
+/* Ketchup prototype: ALL data below is fictional sample data. No real people. */
 const TODAY = { label:'Wednesday, 2 December 2026', dow:'Wed', time:'10:25 AM' };
 const SCHOOL = { name:'Udgam School for Children', city:'Ahmedabad', year:'2026–27' };
 
@@ -601,7 +601,7 @@ const ADMIN = {
  usage:[['Catch-up packs',34,'#7C5CFF'],['Find notes',27,'#22B8CF'],['Lesson Q&A',22,'#16A37A'],['Navigation',17,'#E89B1C']],
 };
 
-/* EduMeld AI: clickable pitch prototype. Sample data only; no backend, no real AI calls. */
+/* Ketchup: clickable pitch prototype. Sample data only; no backend, no real AI calls. */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -774,9 +774,9 @@ function renderSplash() {
   document.body.className = 'is-splash';
   $('#root').innerHTML = `<section class="splash">
     <div class="splash-l">
-      <div class="logo"><span class="logo-mark">${ic('logo')}</span>EduMeld AI</div>
+      <div class="logo"><span class="logo-mark">${ic('logo')}</span>Ketchup</div>
       <h1>One connected school.<br><span>No lesson left behind.</span></h1>
-      <p class="lead">EduMeld brings timetables, notes, assignments, announcements and recorded classroom lessons into one platform. Its AI assistant finds anything in seconds and turns a missed class into a ready-made catch-up pack.</p>
+      <p class="lead">Ketchup brings timetables, notes, assignments, announcements and recorded classroom lessons into one platform. Its AI assistant finds anything in seconds and turns a missed class into a ready-made catch-up pack.</p>
       <div class="pill-row"><span class="pill">${ic('video','sm')} Recorded physical classes</span><span class="pill">${ic('spark','sm')} AI summaries & lesson Q&A</span><span class="pill">${ic('recover','sm')} Smart Absence Recovery</span><span class="pill">${ic('search','sm')} AI navigation & search</span></div>
       <div class="splash-foot">Pilot concept for ${SCHOOL.name}, ${SCHOOL.city} · Prototype with fictional sample data</div>
     </div>
@@ -793,19 +793,19 @@ function shell() {
   const isAct = id => route.page === id || (route.page === 'session' && id === 'sessions') || (route.page === 'subject' && id === 'subjects');
   return `<div class="app">
    <aside class="sidebar" id="sidebar">
-     <button class="logo" data-go=""><span class="logo-mark">${ic('logo')}</span>EduMeld AI</button>
+     <button class="logo" data-go=""><span class="logo-mark">${ic('logo')}</span>Ketchup</button>
      <div class="sb-school"><span class="sic" style="background:#EEEBFF;width:32px;height:32px;font-size:15px">🏫</span><div><b>${SCHOOL.name}</b>${SCHOOL.city} · ${SCHOOL.year}</div></div>
      <div class="sb-label">${ROLES[r].label} portal</div>
      ${nav.map(([id, l, i]) => `<button class="nav-btn ${isAct(id) ? 'active' : ''}" data-go="${r}/${id}" data-nav="${id}">${ic(i)}${l}${badges[id] ? `<span class="badge ${id === 'recovery' ? 'b-bad' : 'b-brand'}">${badges[id]}</span>` : ''}</button>`).join('')}
-     <div class="sb-ai"><b>${ic('spark','sm')} EduMeld Assistant</b><p>Ask me to find notes, open a recording or catch you up on a missed class.</p><button data-act="open-chat">Ask EduMeld AI</button></div>
+     <div class="sb-ai"><b>${ic('spark','sm')} Ketchup Assistant</b><p>Ask me to find notes, open a recording or catch you up on a missed class.</p><button data-act="open-chat">Ask Ketchup AI</button></div>
    </aside>
    <div class="scrim" id="scrim"></div>
    <div class="main">
      <header class="topbar" id="topbar">
        <button class="menu-btn" data-act="menu" aria-label="Menu">${ic('menu')}</button>
-       <button class="searchbar" data-act="palette">${ic('search')}<span>Search or ask EduMeld AI…</span><kbd>Ctrl K</kbd></button>
+       <button class="searchbar" data-act="palette">${ic('search')}<span>Search or ask Ketchup…</span><kbd>Ctrl K</kbd></button>
        <div class="tb-right">
-         <button class="icon-btn hide-sm" data-act="open-chat" title="EduMeld Assistant" style="color:var(--brand)">${ic('spark')}</button>
+         <button class="icon-btn hide-sm" data-act="open-chat" title="Ketchup Assistant" style="color:var(--brand)">${ic('spark')}</button>
          <div class="role-switch"><button class="icon-btn" data-act="notif" title="Notifications">${ic('bell')}<span class="dot"></span></button>
            <div class="dropdown notif" id="notifDD"><div class="dd-head">Notifications</div>${notifications().map(n => `<div class="row click" data-go="${n[3]}"><span class="sic" style="background:${n[2]}">${n[0]}</span><div class="t"><b style="white-space:normal">${n[1]}</b></div></div>`).join('')}</div></div>
          <div class="role-switch"><button class="role-btn" data-act="roles" id="roleBtn">${av(p)}<span class="who"><b>${p.name}</b><small>${ROLES[r].label} view</small></span>${ic('down','sm')}</button>
@@ -815,7 +815,7 @@ function shell() {
        </div>
      </header>
      <main class="content" id="content"></main>
-     <footer class="foot"><span>EduMeld AI · Pitch prototype · All names, classes, marks and recordings are <b>fictional sample data</b>. AI responses are simulated in the browser.</span><span>Concept: Team EduMeld · ${SCHOOL.name}</span></footer>
+     <footer class="foot"><span>Ketchup · Pitch prototype · All names, classes, marks and recordings are <b>fictional sample data</b>. AI responses are simulated in the browser.</span><span>Concept: Team Ketchup · ${SCHOOL.name}</span></footer>
    </div></div>`;
 }
 function notifications() {
@@ -986,9 +986,9 @@ function recoveryPage() {
   return `<div class="page">${ph(isParent ? "Diya's Catch-up Status" : 'Smart Absence Recovery', `${ABSENCE.date} · ${ABSENCE.reason} · <span class="badge b-ok">Leave approved</span>`)}
    <div class="card hero" style="margin-bottom:18px;display:flex;gap:26px;align-items:center;flex-wrap:wrap">
      <div style="position:relative;z-index:1">${ring(tr, tr + '%', '#7FE3F0', 92)}</div>
-     <div style="flex:1;min-width:240px;position:relative;z-index:1"><span class="badge" style="background:rgba(255,255,255,.16);color:#fff">${ic('spark','sm')} Built automatically by EduMeld AI</span>
+     <div style="flex:1;min-width:240px;position:relative;z-index:1"><span class="badge" style="background:rgba(255,255,255,.16);color:#fff">${ic('spark','sm')} Built automatically by Ketchup</span>
        <h2 style="margin-top:8px">${isParent ? `Diya has fully caught up on ${ms.filter(s => recProgress(s) === 100).length} of ${ms.length} missed lessons` : tr === 100 ? 'All caught up. Great work! 🎉' : `${ms.length} lessons missed, one catch-up plan`}</h2>
-       <p>For every class missed on Monday, EduMeld gathered the classroom recording, an AI summary, the teacher's notes and any homework announced in class.</p></div>
+       <p>For every class missed on Monday, Ketchup gathered the classroom recording, an AI summary, the teacher's notes and any homework announced in class.</p></div>
      <div class="hero-stats" style="margin:0"><div><b>~1h 20m</b><small>total time</small></div><div><b>3</b><small>homework added</small></div></div></div>
    <div class="card" style="margin-bottom:18px"><div class="ai-label">${ic('spark','sm')} WHAT YOU MISSED, IN 30 SECONDS</div>
      <ul style="margin:6px 0 0;padding-left:18px;color:var(--ink-2)">${ms.map(s => `<li style="margin-bottom:3px"><b>${SUB[s.sub].emoji} ${SUB[s.sub].short}:</b> ${esc(s.keypoints[1])}</li>`).join('')}</ul>
@@ -1014,13 +1014,13 @@ PAGES.teacher = {
      <div class="tbl-wrap"><table class="table"><tr><th>Class</th><th>Students</th><th>Attendance</th><th>Avg score</th><th>Pending</th><th>Next lesson</th></tr>${TEACHER_CLASSES.map(c => `<tr class="click" data-go="teacher/classes"><td><b>${c.cls}</b> · ${c.sub}</td><td>${c.students}</td><td>${c.att}%</td><td>${c.avg}%</td><td><span class="badge ${c.pending > 5 ? 'b-warn' : 'b-grey'}">${c.pending}</span></td><td class="muted">${c.next}</td></tr>`).join('')}</table></div></div>
     <div class="card"><div class="card-h"><h3>Recording engagement</h3><span class="sub">Views per lesson, Grade 8</span></div>${barChart([['Friction', 61], ['Chem. Effects', 63], ['Light', 38], ['Pressure', 44], ['Force', 29]], {colors:['#16A37A', '#22B8CF', '#7C5CFF', '#E89B1C', '#D9487A']})}</div>
    </div><div class="grid" style="align-content:start">
-    <div class="card hero"><span class="badge" style="background:rgba(255,255,255,.16);color:#fff">${ic('spark','sm')} Absence insight</span><h2 style="margin-top:10px;font-size:19px">5 students missed Monday's Friction lesson</h2><p>3 have already watched the recording. EduMeld sent the other 2 a catch-up pack automatically.</p><div class="hero-row"><button class="btn btn-s" data-go="teacher/session/s2">Open the recording</button></div></div>
+    <div class="card hero"><span class="badge" style="background:rgba(255,255,255,.16);color:#fff">${ic('spark','sm')} Absence insight</span><h2 style="margin-top:10px;font-size:19px">5 students missed Monday's Friction lesson</h2><p>3 have already watched the recording. Ketchup sent the other 2 a catch-up pack automatically.</p><div class="hero-row"><button class="btn btn-s" data-go="teacher/session/s2">Open the recording</button></div></div>
     <div class="card"><div class="card-h"><h3>Recent uploads</h3><button class="link" data-go="teacher/upload">Upload</button></div><div class="list">${ups.map(u => `<div class="row ${u.go ? 'click' : ''}" ${u.go ? `data-go="${u.go}"` : ''}><span class="sic" style="background:#E2F6EF">🎬</span><div class="t"><b>${esc(u.t)}</b><small>${esc(u.m)}</small></div><span class="badge b-ok">Ready</span></div>`).join('')}</div></div>
     <div class="card"><div class="card-h"><h3>What students asked the AI</h3></div><div class="list">${[['Why is rolling friction the smallest?', 14], ['Is friction a contact force?', 9], ['What is drag?', 7]].map(q => `<div class="row"><span class="sic" style="background:#EEEBFF">💬</span><div class="t"><b>${q[0]}</b><small>asked ${q[1]} times · Friction</small></div></div>`).join('')}</div><p class="muted small" style="margin:8px 0 0">Frequent questions show what may need re-teaching.</p></div>
    </div></div></div>`;
  },
  upload() {
-  return `<div class="page">${ph('Upload Session / Material', 'Record your physical class, upload it, and EduMeld does the rest', '', crumbs(['Dashboard', 'teacher/dashboard'], ['Upload']))}
+  return `<div class="page">${ph('Upload Session / Material', 'Record your physical class, upload it, and Ketchup does the rest', '', crumbs(['Dashboard', 'teacher/dashboard'], ['Upload']))}
    <div class="grid g-main"><div class="card">
     <div class="seg" style="margin-bottom:16px">${['Class recording', 'Notes / Worksheet'].map(t => `<button class="${upKind === t ? 'on' : ''}" data-act="up-kind" data-v="${t}">${t}</button>`).join('')}</div>
     <div class="drop" data-act="pick-file" id="drop"><div class="big">${ic('upload', 'lg')}</div><b>Drop a file here or click to choose</b><div class="muted small">${upKind === 'Class recording' ? 'MP4 or MOV up to 4 GB · from the classroom camera or a phone' : 'PDF, DOCX, PPTX or images'}</div></div>
@@ -1034,7 +1034,7 @@ PAGES.teacher = {
     ${upKind === 'Class recording' ? `<div class="list" style="margin-bottom:14px">${[['Generate transcript', 'Speech-to-text with timestamps'], ['Generate AI summary & key points', 'You review it before students see it'], ["Add to absentees' catch-up packs", '2 students absent today'], ['Blur student faces', 'Privacy default for classroom footage']].map(o => `<div class="row"><div class="t"><b>${o[0]}</b><small>${o[1]}</small></div><button class="switch on" data-act="sw" aria-label="toggle"></button></div>`).join('')}</div>` : ''}
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-p" data-act="do-upload" id="doUpload">${ic('upload','sm')} Upload & process</button><span class="muted small">${ic('shield','sm')} Recording consent on file for 8-B (2026–27)</span></div>
    </div>
-   <div class="card" style="align-self:start"><h3>Processing pipeline</h3><p class="muted small">What EduMeld does after you upload</p><div class="pipe" id="pipe">${pipeSteps().map((p, i) => `<div class="pipe-step" data-i="${i}"><span class="pd">${i + 1}</span><div><b>${p[0]}</b><div class="muted small">${p[1]}</div></div></div>`).join('')}</div><div id="pipeDone"></div></div></div></div>`;
+   <div class="card" style="align-self:start"><h3>Processing pipeline</h3><p class="muted small">What Ketchup does after you upload</p><div class="pipe" id="pipe">${pipeSteps().map((p, i) => `<div class="pipe-step" data-i="${i}"><span class="pd">${i + 1}</span><div><b>${p[0]}</b><div class="muted small">${p[1]}</div></div></div>`).join('')}</div><div id="pipeDone"></div></div></div></div>`;
  },
  classes() {
   return `<div class="page">${ph('Class Overview: 8-B Science', '30 students · Class teacher: Mrs. Kavita Iyer', TEACHER_CLASSES.map(c => `<button class="chip ${c.cls === '8-B' ? 'on' : ''}" data-act="toast" data-msg="This demo shows 8-B">${c.cls}</button>`).join(''))}
@@ -1233,7 +1233,7 @@ function runPipeline() {
 }
 window.addEventListener('DOMContentLoaded', render);
 
-/* ================= EduMeld AI Assistant (simulated) =================
+/* ================= Ketchup Assistant (simulated) =================
    Runs fully in the browser: intent rules + keyword scoring over the sample
    dataset. No network calls, no real AI model. */
 const AI = { open:false, busy:false, histories:{}, cards:{}, seq:0 };
@@ -1305,7 +1305,7 @@ function answer(raw) {
   }
   if (/\b(thank|thanks|thx|great|awesome|perfect)\b/.test(ql) && ql.split(' ').length < 6) return {text:pick(["You're welcome! Anything else?", 'Happy to help 😊', 'Anytime. Good luck with your studies!'])};
   if (/(what can you do|help me|how do(es)? (this|you) work|who are you|^help$)/.test(ql))
-    return {text:`I'm the EduMeld assistant. Here's what I can do:<ul><li><b>Find anything</b>: notes, worksheets, recordings, assignments, notices</li><li><b>Navigate</b>: "take me to my timetable"</li><li><b>Catch up</b>: "what did I miss on Monday?"</li><li><b>Explain lessons</b>: "summarise the friction lesson", "what is transposition?"</li></ul>Tip: press <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere for quick search.`};
+    return {text:`I'm the Ketchup assistant. Here's what I can do:<ul><li><b>Find anything</b>: notes, worksheets, recordings, assignments, notices</li><li><b>Navigate</b>: "take me to my timetable"</li><li><b>Catch up</b>: "what did I miss on Monday?"</li><li><b>Explain lessons</b>: "summarise the friction lesson", "what is transposition?"</li></ul>Tip: press <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere for quick search.`};
 
   /* teacher-specific */
   if (r === 'teacher') {
@@ -1401,9 +1401,9 @@ const SUGG = {
 };
 function mountAssistant() {
   $('#assistantRoot').innerHTML = `
-   <button class="fab" id="fab" aria-label="Open EduMeld AI assistant"><span class="orb">${ic('spark')}</span><span class="lbl">Ask EduMeld AI</span></button>
-   <section class="chat" id="chat" aria-label="EduMeld AI assistant">
-     <div class="chat-h"><span class="orb">${ic('spark')}</span><div><b>EduMeld AI</b><small>Your school assistant</small></div><button class="x" id="chatX" aria-label="Close">${ic('x')}</button></div>
+   <button class="fab" id="fab" aria-label="Open Ketchup assistant"><span class="orb">${ic('spark')}</span><span class="lbl">Ask Ketchup AI</span></button>
+   <section class="chat" id="chat" aria-label="Ketchup assistant">
+     <div class="chat-h"><span class="orb">${ic('spark')}</span><div><b>Ketchup</b><small>Your school assistant</small></div><button class="x" id="chatX" aria-label="Close">${ic('x')}</button></div>
      <div class="msgs" id="msgs"></div>
      <div class="sugg" id="sugg"></div>
      <form class="composer" id="composer"><input id="chatIn" placeholder="Ask anything, or say where to go…" autocomplete="off"><button aria-label="Send">${ic('send')}</button></form>
@@ -1427,7 +1427,7 @@ function drawMessages() {
 }
 function greet() {
   const h = history(); if (h.length) return;
-  const intro = {student:`Hi Diya! 👋 I'm <b>EduMeld AI</b>. I can find your notes, worksheets and recordings, take you anywhere in the app, or catch you up on classes you missed.<br><br>You have a catch-up pack waiting from Monday. Want me to walk you through it?`,
+  const intro = {student:`Hi Diya! 👋 I'm <b>Ketchup</b>. I can find your notes, worksheets and recordings, take you anywhere in the app, or catch you up on classes you missed.<br><br>You have a catch-up pack waiting from Monday. Want me to walk you through it?`,
     teacher:`Good morning, Mrs. Iyer! 👋 Ask me about your classes, attendance or recordings, or tell me where to go.`,
     parent:`Namaste, Mr. Patel! 👋 I can tell you how Diya is doing, what she missed, what's due and what's happening at school.`,
     admin:`Hello, Ms. Kothari! 👋 Ask me for school stats, pending approvals or anything else on the platform.`}[R()];
@@ -1470,11 +1470,11 @@ function paletteRender() {
   const q = $('#palIn').value.trim(); let groups = [];
   if (!q) {
     const r = R();
-    groups.push(['Ask EduMeld AI', SUGG[r].slice(0, 3).map(s => ({kind:'ask', title:s, sub:'Ask the assistant', icon:sicHTML('linear-gradient(135deg,#EEEBFF,#E0F7FA)', `<span style="color:var(--brand)">${ic('spark')}</span>`), ask:s}))]);
+    groups.push(['Ask Ketchup AI', SUGG[r].slice(0, 3).map(s => ({kind:'ask', title:s, sub:'Ask the assistant', icon:sicHTML('linear-gradient(135deg,#EEEBFF,#E0F7FA)', `<span style="color:var(--brand)">${ic('spark')}</span>`), ask:s}))]);
     groups.push(['Jump to', ROLES[r].nav.map(([id, l, icon]) => ({kind:'Page', title:l, sub:'Page', icon:sicHTML('#EEEBFF', `<span style="color:var(--brand)">${ic(icon)}</span>`), go:`${r}/${id}`}))]);
   } else {
     const hits = search(q, {limit:10});
-    groups.push(['Ask EduMeld AI', [{kind:'ask', title:`"${q}"`, sub:'Get an answer from the assistant', icon:sicHTML('linear-gradient(135deg,#EEEBFF,#E0F7FA)', `<span style="color:var(--brand)">${ic('spark')}</span>`), ask:q}]]);
+    groups.push(['Ask Ketchup AI', [{kind:'ask', title:`"${q}"`, sub:'Get an answer from the assistant', icon:sicHTML('linear-gradient(135deg,#EEEBFF,#E0F7FA)', `<span style="color:var(--brand)">${ic('spark')}</span>`), ask:q}]]);
     const names = {Page:'Pages', Notes:'Notes', Worksheet:'Worksheets', Slides:'Slides', session:'Recorded sessions', assignment:'Assignments', announcement:'Announcements', subject:'Subjects', student:'Students', leave:'Leave requests'};
     const by = {}; hits.forEach(h => (by[h.kind] = by[h.kind] || []).push(h));
     Object.keys(by).forEach(k => groups.push([names[k] || k, by[k]]));
