@@ -40,7 +40,13 @@
   "G12A-S07": {
    "intro_seen": true,
    "theme": "Midnight with sky blue",
-   "updated": "2026-12-26T15:16:15.728367+05:30"
+   "updated": "2026-12-26T15:18:03.473238+05:30",
+   "nickname": "",
+   "avatar": "🎓",
+   "colour": "Ivory",
+   "notify_homework": true,
+   "notify_materials": true,
+   "notify_announcements": true
   },
   "G12A-S05": {
    "intro_seen": true,
